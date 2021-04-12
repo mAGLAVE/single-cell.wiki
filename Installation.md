@@ -16,11 +16,11 @@ It is possible to create this environment with conda by:
 NB: singularity is not in this conda environment because of a namespace issue for slurm, but singularity is available by `module load`.
 
 To activate complete environnement:
-
-    source /mnt/beegfs/software/conda/etc/profile.d/conda.sh
-    conda activate <path/MyNameEnvir>
-    module load singularity
-
+```
+source /mnt/beegfs/software/conda/etc/profile.d/conda.sh
+conda activate <path/MyNameEnvir>
+module load singularity
+```
 # Manual installation on your local machine
 
 ## Installation of pipeline
@@ -29,10 +29,11 @@ To download this workflow you can use 2 methods:
 2. `git clone https://github.com/mAGLAVE/scRNAseq_10X.git`
 3. go in scRNAseq_10X/resources/WHITELISTS/ and unzip the 3M-february-2018.txt.gz file.
 4. built singularity environment (singularity can be installed thanks to the "Installation of working environment" next section):
-
-    singularity build single_cell.simg single_cell.def
-    singularity build single_cell_TCR_BCR.simg single_cell_TCR_BCR.def
-    singularity build single_cell_oldcerebro.simg single_cell_oldcerebro.def
+```
+        singularity build single_cell.simg single_cell.def
+        singularity build single_cell_TCR_BCR.simg single_cell_TCR_BCR.def
+        singularity build single_cell_oldcerebro.simg single_cell_oldcerebro.def
+```
 
 Or:
 1. download this workflow
@@ -40,10 +41,11 @@ Or:
 2. unzip the dowloaded file
 3. go in scRNAseq_10X/resources/WHITELISTS/ and unzip the 3M-february-2018.txt.gz file.
 4. built singularity environment (singularity can be installed thanks to the "Installation of working environment" next section):
-
-    singularity build single_cell.simg single_cell.def
-    singularity build single_cell_TCR_BCR.simg single_cell_TCR_BCR.def
-    singularity build single_cell_oldcerebro.simg single_cell_oldcerebro.def
+```
+        singularity build single_cell.simg single_cell.def
+        singularity build single_cell_TCR_BCR.simg single_cell_TCR_BCR.def
+        singularity build single_cell_oldcerebro.simg single_cell_oldcerebro.def
+```
 
 ## Installation of working environment
 You need a working environment with:
