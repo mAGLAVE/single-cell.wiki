@@ -40,7 +40,7 @@ This file is organized in 2 parts:
 | author.mail  | mail of the analysis author  | "monmail@gustaveroussy.fr" | No default value | NA |
 | emptydrops.fdr  | FDR threshold for emptydrops tool | "5E-02" | "1E-03" | NA |
 | droplets.limit  | "Number min of droplets to run emptydrops | "1E+04" | "1E+05" | NA |
-| emptydrops.retain  | All droplets above this value is considered as a cell | 1000 | NULL | NA |
+| emptydrops.retain  | All droplets above this value is considered as a cell | 1000 | No default value | NA |
 | translation  | Bool to translate ENSG into Gene Symbol | TRUE | TRUE | TRUE/FALSE |
 | pcmito.min  | Threshold min for percentage of mitochondrial RNA (below this threshold the cells are eliminated) | 0 | 0 | NA |
 | pcmito.max  | Threshold max for percentage of mitochondrial RNA (above this threshold the cells are eliminated) | 0.1 | 0.2 | NA |
@@ -83,35 +83,30 @@ This file is organized in 2 parts:
 | output.dir.ge  | absolute path to output folder  | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
 | author.name  | name of the analysis author | "marine_aglave" | No default value | NA |
 | author.mail  | mail of the analysis author  | "monmail@gustaveroussy.fr" | No default value | NA |
-| eval.markers  | Description | Example | Default value | Possible values |
-| features.n  | Description | 3000 | 2000 | Possible values |
-| norm.method  | Description | Example | Default value | Possible values |
-| dimred.method  | Description | Example | Default value | Possible values |
-| vtr  | Description | Example | Default value | Possible values |
-| vtr.scale  | Description | Example | Default value | Possible values |
+| eval.markers  | List of genes to evaluate normalization and dimension reduction | Example | No default value | Possible values |
+| features.n  | Number of High Variable Genes to consider | 3000 | 2000 | NA |
+| norm.method  | Name of normalization method | Example | "SCTransform" | "LogNormalize","SCTransform" |
+| dimred.method  | Name of dimension reduction method | Example | "pca" | "scbfa","bpca","pca","ica","mds" |
+| vtr  | List of biases to regress | "nFeature_RNA,percent_mt" | No default value | percent_mt, percent_rb, nFeature_RNA, percent_st, Cyclone.Phase, and all other column name in metadata |
+| vtr.scale  | Bool to center biaises to regress (for scbfa and bpca only) | FALSE | FALSE | TRUE/FALSE |
+| dims.max  | Number max of dimensions to compute | Example | 50 | NA |
+| dims.min  | Number min of dimensions to compute | Example | 3 | NA |
+| dims.steps  | Steps for dimensions to compute for evaluation | 3 | 2 | NA |
+| res.max  | Number max of resolution to compute for evaluation | 3 | 1.2 | NA |
+| res.min  | Number min of resolution to compute for evaluation | 0.1 | 0.1 | NA |
+| res.steps  | Steps for resolution to compute for evaluation | 0.2 | 0.1 | NA |
+
+* Clust_Markers_Annot_GE:
+
 | Name  | Description | Example | Default value | Possible values |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
 | Name  | Description | Example | Default value | Possible values |
-| Name  | Description | Example | Default value | Possible values |
-
-  norm.method : "SCTransform"
-  dimred.method : "pca"
-#   vtr : NULL
-#   vtr.scale : NULL
-#   dims.max : 40
-#   dims.min : 40
-#   dims.steps : 40
-#   res.max : 40
-#   res.min : 40
-#   res.steps : 40
 
 
-Notes:
+Norm_DimRed_Eval_GE
 
-    * If there is not default value, the parameter is obligatory.
-    * sctech is a common parameter for GE and ADT
 
-```
-Clust_Markers_Annot_GE:
+
   # sample.name.ge : ["0732M_GE"]
   # input.rda.ge : ["/home/m_aglave/Bureau/0732M_GE/F250_C2000_M0-0.1_R0-1_G6/DOUBLETSFILTER_all/SCTransform/pca/0732M_GE_SCTransform_pca.rda"]
   # output.dir.ge : ["/home/m_aglave/Bureau/0732M_GE/F250_C2000_M0-0.1_R0-1_G6/DOUBLETSFILTER_all/SCTransform/pca"]
@@ -125,6 +120,14 @@ Clust_Markers_Annot_GE:
   # Annotation
   # cfr.minscore : 0.20
   # sr.minscore : NULL
+
+
+Notes:
+
+    * If there is not default value, the parameter is obligatory.
+    * sctech is a common parameter for GE and ADT
+    * dimension and resolution parameters depend on sample complexity and number of cells.
+```
 
 # Cerebro:
   # input.rda :
