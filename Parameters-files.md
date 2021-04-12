@@ -2,93 +2,97 @@
 
 ## Main parameters file: configfile
 It is the main parameters file that contains non-optionnal settings to run the pipeline.
+
 Be careful: in a yaml file, the indentation is important.
 
-# Yaml file for single-cell pipeline
-steps: ["Alignment_countTable_GE","Alignment_countTable_ADT","Alignment_annotations_TCR_BCR","Droplets_QC_GE","Filtering_GE","Norm_DimRed_Eval_GE","Clust_Markers_Annot_GE","Adding_ADT","Adding_TCR","Adding_BCR","Cerebro"] 
+This file is organized in 2 parts:
 
+1. steps: choose the steps to run
 
-############################################ GE (RNA) ############################################
+| Name  | Description | Example | Default value | Possible values |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| steps  | steps to run  | ["Alignment_countTable_GE","Droplets_QC_GE","Filtering_GE"] | No default value | "Alignment_countTable_GE","Alignment_countTable_ADT","Alignment_annotations_TCR_BCR","Droplets_QC_GE","Filtering_GE","Norm_DimRed_Eval_GE","Clust_Markers_Annot_GE","Adding_ADT","Adding_TCR","Adding_BCR","Cerebro"  |
 
-Alignment_countTable_GE:
-  ### Project
-  sample.name.ge : ["0732M_GE"]
-  input.dir.ge : '/mnt/beegfs/userdata/m_aglave/fastq/'
-  output.dir.ge : '/mnt/beegfs/userdata/m_aglave/pipeline/'
-  ### Analysis parameters
-  sctech : '10xv2' # '10xv2' '10xv3' # common parameter for GE and ADT
-  kindex.ge : '/mnt/beegfs/database/bioinfo/single-cell/INDEX/KB-python_KALLISTO/0.24.4_0.46.2/homo_sapiens/GRCh38/Ensembl/r99/cDNA_LINCs_MIRs/GRCH38_r99_cDNA_linc_mir.kidx'
-  tr2g.file.ge : '/mnt/beegfs/database/bioinfo/single-cell/INDEX/KB-python_KALLISTO/0.24.4_0.46.2/homo_sapiens/GRCh38/Ensembl/r99/cDNA_LINCs_MIRs/GRCH38_r99_cDNA_linc_mir_tr2gs.txt'
-  reference.txt: 'Ensembl reference transcriptome v99 corresponding to the homo sapiens GRCH38 build'
-  #fastqscreen_index : ''
+2. parameters for each step
 
-Droplets_QC_GE:
-#   ### Project
-#   # sample.name.ge : ["0732M_GE", "761JMG_GE"]
-#   # input.dir.ge : ["/home/m_aglave/Bureau/0732M_GE/KALLISTOBUS/","/home/m_aglave/Bureau/761JMG_GE/KALLISTOBUS/"]
-#   # output.dir.ge : ["/home/m_aglave/Bureau/0732M_GE/","/home/m_aglave/Bureau/761JMG_GE/"]
-  species : "homo_sapiens"
-  author.name : "marine_aglave"
-  author.mail : "monmail@gustaveroussy.fr"
-#   ### Analysis Parameters
-#   # Emptydrops
-#   emptydrops.fdr : NULL
-#   droplets.limit : NULL
-#   emptydrops.retain : NULL
-#   # Translate ENSG into Gene Symbol
-  translation : TRUE
-#   # QC cell
-#   pcmito.min : 0
-  pcmito.max : 0.20
-#   pcribo.min : 0
-#   pcribo.max : 1
-#   min.features : 200
-#   min.counts : 1000
-#   # QC gene
-#   min.cells : 5
-#   ### Databases
-#   # QC
-#   mt.genes.file : "/home/m_aglave/Bureau/scRNAseq_10X_R4/resources/GENELISTS/homo_sapiens_mito_symbols_20191001.rds"
-#   crb.genes.file : NULL
-#   str.genes.file : NULL
-#   # Translation into gene Symbols
-#   translation.file : NULL
+* Alignment_countTable_GE:
 
-# Filtering_GE:
-#   ### Project
-#   # sample.name.ge : ["0732M_GE", "761JMG_GE"]
-#   # input.rda.ge :
-#   # output.dir.ge :
-#   author.name : "marine"
-#   author.mail : "moi"
-#   ### Analysis Parameters
-#   # QC cell
-#   pcmito.min : 0
-#   pcmito.max : 0.1
-#   pcribo.min : 0
-#   pcribo.max : 1
-#   min.features : 250
-#   min.counts : 2000
-#   # QC gene
-#   min.cells : 6
-#   # Doublets
-#   doublets.filter.method : "all"
-#   ### Databases
-#   # QC
-#   cc.seurat.file : NULL
-#   cc.cyclone.file : "/home/m_aglave/Bureau/scRNAseq_10X_R4/resources/GENELISTS/homo_sapiens_cyclone_pairs_symbols_20191001.rds"
-#
+| Name  | Description | Example | Default value | Possible values |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| sample.name.ge  | list of samples names  | ["sample1", "sample2"] | No default value | NA |
+| input.dir.ge  | absolute path to fastq files  | "/mnt/beegfs/userdata/m_aglave/fastq/" | No default value | NA
+| output.dir.ge  | pabsolute ath to output folder  | "/mnt/beegfs/userdata/m_aglave/pipeline/output/" | No default value | NA |
+| sctech  | technology of 10X used to generate fastq files  | "10xv2" | "10xv3" | "10xv2","10xv3" |
+| kindex.ge  | absolute path to index file for aligment  | "/mnt/beegfs/database/bioinfo/single-cell/INDEX/KB-python_KALLISTO/0.24.4_0.46.2/homo_sapiens/GRCh38/Ensembl/r99/cDNA_LINCs_MIRs/GRCH38_r99_cDNA_linc_mir.kidx" | "/mnt/beegfs/database/bioinfo/single-cell/INDEX/KB-python_KALLISTO/0.24.4_0.46.2/homo_sapiens/GRCh38/Ensembl/r99/cDNA_LINCs_MIRs/GRCH38_r99_cDNA_linc_mir.kidx" | NA |
+| tr2g.file.ge  | absolute path to tr2g file for aligment  | "/mnt/beegfs/database/bioinfo/single-cell/INDEX/KB-python_KALLISTO/0.24.4_0.46.2/homo_sapiens/GRCh38/Ensembl/r99/cDNA_LINCs_MIRs/GRCH38_r99_cDNA_linc_mir_tr2gs.txt" | "/mnt/beegfs/database/bioinfo/single-cell/INDEX/KB-python_KALLISTO/0.24.4_0.46.2/homo_sapiens/GRCh38/Ensembl/r99/cDNA_LINCs_MIRs/GRCH38_r99_cDNA_linc_mir_tr2gs.txt" | NA |
+| reference.txt  | text for Materials and Methods  | "Ensembl reference transcriptome v99 corresponding to the homo sapiens GRCH38 build" | "<insert_you_reference_here>" | NA |
+| fastqscreen_index  | absolute path to the configuration file of references for fastq-screen alignment  | "/mnt/beegfs/database/bioinfo/single-cell/INDEX/FASTQ_SCREEN/0.14.0/fastq_screen.conf" | "/mnt/beegfs/database/bioinfo/single-cell/INDEX/FASTQ_SCREEN/0.14.0/fastq_screen.conf" | NA |
 
-Norm_DimRed_Eval_GE:
-#   ### Project
-#   sample.name.ge : ["0732M_GE"]
-#   input.rda.ge : ["/home/m_aglave/Bureau/0732M_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/0732M_GE_FILTERED_NON-NORMALIZED.rda"]
-#   output.dir.ge : ["/home/m_aglave/Bureau/0732M_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all"]
-#   author.name : "moi_aussi"
-#   author.mail : "mail_aussi"
-#   eval.markers : NULL
-   ### Analysis Parameters
-#   features.n : 2000
+* Droplets_QC_GE:
+
+| Name  | Description | Example | Default value | Possible values |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| sample.name.ge  | list of samples names  | ["sample1", "sample2"] | determined from sample.name.ge of Alignment_countTable_GE if it exists | NA |
+| input.dir.ge  | absolute path to the aligment results folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/KALLISTOBUS/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/KALLISTOBUS/"] | determined from output.dir.ge of Alignment_countTable_GE if it exists | NA |
+| output.dir.ge  | absolute path to output folder  | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/"] | determined from output.dir.ge of Alignment_countTable_GE if it exists | NA |
+| species  | species of data  | "homo_sapiens" | "homo_sapiens" | "homo_sapiens","mus_musculus" |
+| author.name  | name of the analysis author | "marine_aglave" | No default value | NA |
+| author.mail  | mail of the analysis author  | "monmail@gustaveroussy.fr" | No default value | NA |
+| emptydrops.fdr  | FDR threshold for emptydrops tool | "5E-02" | "1E-03" | NA |
+| droplets.limit  | "Number min of droplets to run emptydrops | "1E+04" | "1E+05" | NA |
+| emptydrops.retain  | All droplets above this value is considered as a cell | 1000 | NULL | NA |
+| translation  | Bool to translate ENSG into Gene Symbol | TRUE | TRUE | TRUE/FALSE |
+| pcmito.min  | Threshold min for percentage of mitochondrial RNA (below this threshold the cells are eliminated) | 0 | 0 | NA |
+| pcmito.max  | Threshold max for percentage of mitochondrial RNA (above this threshold the cells are eliminated) | 0.1 | 0.2 | NA |
+| pcribo.min  | Threshold min for percentage of ribosomal RNA (below this threshold the cells are eliminated) | 0.1 | 0 | NA |
+| pcribo.max  | Threshold max for percentage of ribosomal RNA (above this threshold the cells are eliminated) | 0.9 | 1 | NA |
+| min.features  | Threshold min for number of genes (below this threshold the cells are eliminated) | 150 | 200 | NA |
+| min.counts  | Threshold min for number of UMI (below this threshold the cells are eliminated) | 1500 | 1000 | NA |
+| min.cells  | Include genes expressed in at least this many cells (minimum cells covering) | 10 | 5 | NA |
+| mt.genes.file  | RDS file with list of mitochondrial genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_mito_symbols_20191001.rds" | determined from species of Droplets_QC_GE if it exists | NA |
+| crb.genes.file  | RDS file with list of ribosomal genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cribo_symbols_20191015.rds" | determined from species of Droplets_QC_GE if it exists | NA |
+| str.genes.file  | RDS file with list of mecanic stress genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_stress_symbols_20200224.rds" | determined from species of Droplets_QC_GE if it exists | NA |
+| translation.file  | file of translation between ENSG into Gene Symbol | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENE_CONVERT/EnsemblToGeneSymbol_Homo_sapiens.GRCh38.txt" | determined from species of Droplets_QC_GE if it exists | NA |
+
+* Filtering_GE:
+
+| Name  | Description | Example | Default value | Possible values |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| sample.name.ge  | list of samples names  | ["sample1", "sample2"] | determined from sample.name.ge of Droplets_QC_GE if it exists | NA |
+| input.rda.ge  | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/QC_droplets/sample1_QC_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/QC_droplets/sample2_QC_NON-NORMALIZED.rda"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
+| output.dir.ge  | absolute path to output folder  | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
+| author.name  | name of the analysis author | "marine_aglave" | No default value | NA |
+| author.mail  | mail of the analysis author  | "monmail@gustaveroussy.fr" | No default value | NA |
+| pcmito.min  | Threshold min for percentage of mitochondrial RNA (below this threshold the cells are eliminated) | 0 | 0 | NA |
+| pcmito.max  | Threshold max for percentage of mitochondrial RNA (above this threshold the cells are eliminated) | 0.1 | 0.2 | NA |
+| pcribo.min  | Threshold min for percentage of ribosomal RNA (below this threshold the cells are eliminated) | 0.1 | 0 | NA |
+| pcribo.max  | Threshold max for percentage of ribosomal RNA (above this threshold the cells are eliminated) | 0.9 | 1 | NA |
+| min.features  | Threshold min for number of genes (below this threshold the cells are eliminated) | 150 | 200 | NA |
+| min.counts  | Threshold min for number of UMI (below this threshold the cells are eliminated) | 1500 | 1000 | NA |
+| min.cells  | Include genes expressed in at least this many cells (minimum cells covering) | 10 | 5 | NA |
+| doublets.filter.method  | Method used to filter doublets. To not filter set this parameter to "none". | "all" | "all" | "all","scDblFinder","scds","none" |
+| cc.seurat.file  | Description | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cyclone_pairs_symbols_20191001.rds" | determined from species of Droplets_QC_GE if it exists | NA |
+| cc.cyclone.file  | Description | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cyclone_pairs_symbols_20191001.rds" | determined from species of Droplets_QC_GE if it exists | NA |
+
+* Norm_DimRed_Eval_GE:
+
+| Name  | Description | Example | Default value | Possible values |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| sample.name.ge  | list of samples names  | ["sample1", "sample2"] | determined from sample.name.ge of Filtering_GE if it exists | NA |
+| input.rda.ge  | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample1_FILTERED_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample2_FILTERED_NON-NORMALIZED.rda"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
+| output.dir.ge  | absolute path to output folder  | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
+| author.name  | name of the analysis author | "marine_aglave" | No default value | NA |
+| author.mail  | mail of the analysis author  | "monmail@gustaveroussy.fr" | No default value | NA |
+| eval.markers  | Description | Example | Default value | Possible values |
+| features.n  | Description | 3000 | 2000 | Possible values |
+| norm.method  | Description | Example | Default value | Possible values |
+| dimred.method  | Description | Example | Default value | Possible values |
+| vtr  | Description | Example | Default value | Possible values |
+| vtr.scale  | Description | Example | Default value | Possible values |
+| Name  | Description | Example | Default value | Possible values |
+| Name  | Description | Example | Default value | Possible values |
+| Name  | Description | Example | Default value | Possible values |
+
   norm.method : "SCTransform"
   dimred.method : "pca"
 #   vtr : NULL
@@ -100,6 +104,13 @@ Norm_DimRed_Eval_GE:
 #   res.min : 40
 #   res.steps : 40
 
+
+Notes:
+
+    * If there is not default value, the parameter is obligatory.
+    * sctech is a common parameter for GE and ADT
+
+```
 Clust_Markers_Annot_GE:
   # sample.name.ge : ["0732M_GE"]
   # input.rda.ge : ["/home/m_aglave/Bureau/0732M_GE/F250_C2000_M0-0.1_R0-1_G6/DOUBLETSFILTER_all/SCTransform/pca/0732M_GE_SCTransform_pca.rda"]
@@ -179,3 +190,4 @@ Alignment_annotations_TCR_BCR:
   # vdj.input.file.bcr:
   # author.name:
   # author.mail:
+```
