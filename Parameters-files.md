@@ -188,7 +188,6 @@ Alignment_annotations_TCR_BCR:
 
 # Adding_BCR:
   # input.rda :
-  # output.dir :
   # vdj.input.file.bcr:
   # author.name:
   # author.mail:
