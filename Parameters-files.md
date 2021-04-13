@@ -7,19 +7,19 @@ Be careful: in a yaml file, the indentation is important.
 
 This file is organized in 2 parts:
 
-1. steps: choose the steps to run
+### 1. steps: choose the steps to run
 
 | Name  | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | steps  | steps to run  | ["Alignment_countTable_GE","Droplets_QC_GE","Filtering_GE"] | No default value | "Alignment_countTable_GE","Alignment_countTable_ADT","Alignment_annotations_TCR_BCR","Droplets_QC_GE","Filtering_GE","Norm_DimRed_Eval_GE","Clust_Markers_Annot_GE","Adding_ADT","Adding_TCR","Adding_BCR","Cerebro"  |
 
-2. parameters for each step
+### 2. parameters for each step
 
 * Alignment_countTable_GE:
 
 | Name  | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sample.name.ge  | list of samples names  | ["sample1", "sample2"] | No default value | NA |
+| sample.name.ge  | list of samples names  | ["sample1_GE", "sample2_GE"] | No default value | NA |
 | input.dir.ge  | absolute path to fastq files  | "/mnt/beegfs/userdata/m_aglave/fastq/" | No default value | NA
 | output.dir.ge  | pabsolute ath to output folder  | "/mnt/beegfs/userdata/m_aglave/pipeline/output/" | No default value | NA |
 | sctech  | technology of 10X used to generate fastq files  | "10xv2" | "10xv3" | "10xv2","10xv3" |
@@ -32,9 +32,9 @@ This file is organized in 2 parts:
 
 | Name  | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sample.name.ge  | list of samples names  | ["sample1", "sample2"] | determined from sample.name.ge of Alignment_countTable_GE if it exists | NA |
-| input.dir.ge  | absolute path to the aligment results folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/KALLISTOBUS/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/KALLISTOBUS/"] | determined from output.dir.ge of Alignment_countTable_GE if it exists | NA |
-| output.dir.ge  | absolute path to output folder  | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/"] | determined from output.dir.ge of Alignment_countTable_GE if it exists | NA |
+| sample.name.ge  | list of samples names  | ["sample1_GE", "sample2_GE"] | determined from sample.name.ge of Alignment_countTable_GE if it exists | NA |
+| input.dir.ge  | absolute path to the aligment results folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/KALLISTOBUS/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/KALLISTOBUS/"] | determined from output.dir.ge of Alignment_countTable_GE if it exists | NA |
+| output.dir.ge  | absolute path to output folder  | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/"] | determined from output.dir.ge of Alignment_countTable_GE if it exists | NA |
 | species  | species of data  | "homo_sapiens" | "homo_sapiens" | "homo_sapiens","mus_musculus" |
 | author.name  | name of the analysis author | "marine_aglave" | No default value | NA |
 | author.mail  | mail of the analysis author  | "monmail@gustaveroussy.fr" | No default value | NA |
@@ -58,9 +58,9 @@ This file is organized in 2 parts:
 
 | Name  | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sample.name.ge  | list of samples names  | ["sample1", "sample2"] | determined from sample.name.ge of Droplets_QC_GE if it exists | NA |
-| input.rda.ge  | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/QC_droplets/sample1_QC_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/QC_droplets/sample2_QC_NON-NORMALIZED.rda"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
-| output.dir.ge  | absolute path to output folder  | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
+| sample.name.ge  | list of samples names  | ["sample1_GE", "sample2_GE"] | determined from sample.name.ge of Droplets_QC_GE if it exists | NA |
+| input.rda.ge  | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/QC_droplets/sample1_GE_QC_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/QC_droplets/sample2_GE_QC_NON-NORMALIZED.rda"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
+| output.dir.ge  | absolute path to output folder  | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
 | author.name  | name of the analysis author | "marine_aglave" | No default value | NA |
 | author.mail  | mail of the analysis author  | "monmail@gustaveroussy.fr" | No default value | NA |
 | pcmito.min  | Threshold min for percentage of mitochondrial RNA (below this threshold the cells are eliminated) | 0 | 0 | NA |
@@ -78,9 +78,9 @@ This file is organized in 2 parts:
 
 | Name  | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| sample.name.ge  | list of samples names  | ["sample1", "sample2"] | determined from sample.name.ge of Filtering_GE if it exists | NA |
-| input.rda.ge  | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample1_FILTERED_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample2_FILTERED_NON-NORMALIZED.rda"] | determined from output.dir.ge of Filtering_GE if it exists | NA |
-| output.dir.ge  | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/"] | determined from output.dir.ge of Filtering_GE if it exists | NA |
+| sample.name.ge  | list of samples names  | ["sample1_GE", "sample2_GE"] | determined from sample.name.ge of Filtering_GE if it exists | NA |
+| input.rda.ge  | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample1_GE_FILTERED_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample2_GE_FILTERED_NON-NORMALIZED.rda"] | determined from output.dir.ge of Filtering_GE if it exists | NA |
+| output.dir.ge  | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/"] | determined from output.dir.ge of Filtering_GE if it exists | NA |
 | author.name  | name of the analysis author | "marine_aglave" | No default value | NA |
 | author.mail  | mail of the analysis author  | "monmail@gustaveroussy.fr" | No default value | NA |
 | eval.markers  | list of genes to evaluate normalization and dimension reduction | Example | No default value | NA |
@@ -98,97 +98,83 @@ This file is organized in 2 parts:
 
 * Clust_Markers_Annot_GE:
 
-| Name  | Description | Example | Default value | Possible values |
+| Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Name  | Description | Example | Default value | Possible values |
+| sample.name.ge | list of samples names | ["sample1_GE", "sample2_GE"] | determined from sample.name.ge of Norm_DimRed_Eval_GE if it exists | NA |
+| input.rda.ge | absolute path to the normalized and reduced seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/sample1_GE_SCTransform_pca.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/sample2_GE_SCTransform_pca.rda"] | determined from output.dir.ge of Norm_DimRed_Eval_GE if it exists | NA |
+| output.dir.ge | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/"] | determined from output.dir.ge of Norm_DimRed_Eval_GE if it exists | NA |
+| author.name | name of the analysis author | "marine_aglave" | No default value | NA |
+| author.mail | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
+| markfile | Genes to plot on umap | see makfile section of Parameters files | No default value | NA |
+| keep.dims | Number of dimension to keep for clustering (from 0 to keep.dims) | 25 | No default value | NA |
+| keep.res | Resolution value for clustering | 0.5 | No default value | NA |
+| cfr.minscore | Minimum correlation score for clustifyr to consider | 0.40 | 0.35 | NA |
+| sr.minscore | Minimum correlation score for SingleR to consider | 0.20 | 0.25 | NA |
+
+* Cerebro:
+
+| Name | Description | Example | Default value | Possible values |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| input.rda | absolute path to the seurat object (in .rda format) to convert in cerebro object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5.rda"] | determined from output.dir.ge of Adding_BCR or Adding_TCR or Adding_ADT or Clust_Markers_Annot_GE | NA |
+| author.name | name of the analysis author | "marine_aglave" | No default value | NA |
+| author.mail | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
+| version | version of cerebro to use | "v1.2" | "v1.3" | "v1.2","v1.3" |
+| groups | Column name (in meta.data) to define clusters/comparisons for Cerebro object (usefull for TCR/BCR part). | "conditions" | The last RNA clustering and samples information are already included | all column name in metadata |
+| remove.other.reductions | Remove all other reductions present in seurat object (keep only final umap) | FALSE | FALSE | TRUE,FALSE |
+| remove.other.idents | Remove all other clustering present in seurat object (keep only the last clustering) | TRUE | FALSE | TRUE,FALSE |
+| remove.mt.genes | Remove mitochondrial genes (to see better the other genes) | FALSE | FALSE | TRUE,FALSE |
+| remove.crb.genes | Remove ribosomal genes (to see better the other genes) | FALSE | FALSE | TRUE,FALSE |
+| remove.str.genes | Remove stress genes (to see better the other genes) | FALSE | FALSE | TRUE,FALSE |
+| only.pos.DE | Keep only positive DE genes from customized differential expression analysis (for genes markers identification is always only positive) | FALSE | FALSE | TRUE,FALSE |
+| remove.custom.DE | Remove results from customized differential expression analysis | FALSE | FALSE | TRUE,FALSE |
+| gmt.file | GMT file for cerebro | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/DATABASE/MSIGDB/7.1/msigdb_v7.1_GMTs/msigdb.v7.1.symbols.gmt" | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/DATABASE/MSIGDB/7.1/msigdb_v7.1_GMTs/msigdb.v7.1.symbols.gmt" | NA |
+
+* Alignment_countTable_ADT:
+
+| Name | Description | Example | Default value | Possible values |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| sample.name.adt | list of samples names of cell surface proteins | ["sample1_ADT", "sample2_ADT"] | No default value | NA |
+| input.dir.adt | absolute path to cell surface proteins fastq files | "/mnt/beegfs/userdata/m_aglave/fastq/" | No default value | NA |
+| output.dir.adt | absolute path to output folder | "/mnt/beegfs/userdata/m_aglave/pipeline/output/" | No default value | NA |
+| sctech | technology of 10X used to generate fastq files | "10xv2" | "10xv3" | "10xv2","10xv3" |
+| kindex.adt | absolute path to index file for aligment | "/mnt/beegfs/userdata/m_aglave/ADT/kallisto_index/project_CITEseq_kallisto_index" | No default value | NA |
+| tr2g.file.adt | absolute path to tr2g file for aligment | "/mnt/beegfs/userdata/m_aglave/ADT/kallisto_index/project_CITEseq_tr2gs.txt" | No default value | NA |
+
+* Alignment_annotations_TCR_BCR:
+
+| Name | Description | Example | Default value | Possible values |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| sample.name.tcr | list of samples names of TCR | ["sample1_TCR", "sample2_TCR"] | No default value | NA |
+| input.dir.tcr | absolute path to TCR fastq files | "/mnt/beegfs/userdata/m_aglave/fastq/" | No default value | NA |
+| sample.name.bcr | list of samples names of BCR | ["sample1_BCR", "sample2_BCR"] | No default value | NA |
+| input.dir.bcr | absolute path to BCR fastq files | "/mnt/beegfs/userdata/m_aglave/fastq/" | No default value | NA |
+| output.dir.tcr_bcr | absolute path to output folder | "/mnt/beegfs/userdata/m_aglave/pipeline/" | No default value | NA |
+| crindex.tcr_bcr | CellRanger index for vdj analysis | "/mnt/beegfs/database/bioinfo/single-cell/TCR_REFERENCES/refdata-cellranger-vdj-GRCh38-alts-ensembl-3.1.0" | "/mnt/beegfs/database/bioinfo/single-cell/TCR_REFERENCES/refdata-cellranger-vdj-GRCh38-alts-ensembl-3.1.0" | NA |
+| fastqscreen_index | absolute path to the configuration file of references for fastq-screen alignment | "/mnt/beegfs/database/bioinfo/single-cell/INDEX/FASTQ_SCREEN/0.14.0/fastq_screen.conf" | "/mnt/beegfs/database/bioinfo/single-cell/INDEX/FASTQ_SCREEN/0.14.0/fastq_screen.conf" | NA |
+
+* Adding_TCR:
+
+| Name | Description | Example | Default value | Possible values |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| input.rda | absolute path to the seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5_ADT.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5_ADT.rda"] | determined from output.dir.ge of Adding_ADT or Clust_Markers_Annot_GE | NA |
+| vdj.input.file.tcr | File filtered_contig_annotations.csv from CellRanger aligment pipeline | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_TCR/sample1_TCR_CellRanger/outs/filtered_contig_annotations.csv","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_TCR/sample2_TCR_CellRanger/outs/filtered_contig_annotations.csv"] | determined from output.dir.ge of Alignment_annotations_TCR_BCR | NA |
+| author.name | name of the analysis author | "marine_aglave" | No default value | NA |
+| author.mail | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
+
+* Adding_BCR:
+
+| Name | Description | Example | Default value | Possible values |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| input.rda | absolute path to the seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5_ADT_TCR.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5_ADT_TCR.rda"] | determined from output.dir.ge of Adding_TCR or Adding_ADT or Clust_Markers_Annot_GE | NA | 
+| vdj.input.file.bcr | File filtered_contig_annotations.csv from CellRanger aligment pipeline | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_BCR/sample1_BCR_CellRanger/outs/filtered_contig_annotations.csv","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_BCR/sample2_BCR_CellRanger/outs/filtered_contig_annotations.csv"] | determined from output.dir.ge of Alignment_annotations_TCR_BCR | NA | 
+| author.name | name of the analysis author | "marine_aglave" | No default value | NA |
+| author.mail | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
 
 
-Norm_DimRed_Eval_GE
+### Notes:
 
-
-  # sample.name.ge : ["0732M_GE"]
-  # input.rda.ge : ["/home/m_aglave/Bureau/0732M_GE/F250_C2000_M0-0.1_R0-1_G6/DOUBLETSFILTER_all/SCTransform/pca/0732M_GE_SCTransform_pca.rda"]
-  # output.dir.ge : ["/home/m_aglave/Bureau/0732M_GE/F250_C2000_M0-0.1_R0-1_G6/DOUBLETSFILTER_all/SCTransform/pca"]
-  # author.name :
-  # author.mail :
-  # markfile : "NULL"
-  ## Analysis Parameters
-  # Clustering
-  keep.dims : 25
-  keep.res : 0.5
-  # Annotation
-  # cfr.minscore : 0.20
-  # sr.minscore : NULL
-
-
-Notes:
-
-    * If there is not default value, the parameter is obligatory.
-    * sctech is a common parameter for GE and ADT
-    * dimension and resolution parameters depend on sample complexity and number of cells.
-```
-
-# Cerebro:
-  # input.rda :
-  # ### Analysis Parameters
-  # Cerebro
-  # version : "v1.3"
-  # groups: NULL
-  # remove.other.reductions: TRUE
-  # remove.other.idents : "TRUE"
-  # remove.mt.genes: "FALSE"
-  # remove.crb.genes: FALSE
-  # remove.str.genes: NULL
-  # only.pos.DE: "NULL"
-  # remove.custom.DE: "NULL"
-  # ### Databases
-  # # Cerebro
-  # gmt.file : "/home/m_aglave/Bureau/scRNAseq_10X_R4/resources/DATABASE/MSIGDB/7.1/msigdb_v7.1_GMTs/msigdb.v7.1.symbols.gmt"
-
-
-############################################ ADT ############################################
-
-Alignment_countTable_ADT:
-  ### Project
-  sample.name.adt : ["0732M_ADT"] #SAMPLENAME
-  input.dir.adt : '/mnt/beegfs/userdata/m_aglave/fastq/'
-  output.dir.adt : '/mnt/beegfs/userdata/m_aglave/pipeline/'
-  ### Analysis parameters
-  # sctech : '10xv2'
-  kindex.adt : '/mnt/beegfs/userdata/m_aglave/ADT_FX/kallisto_index/P30_FXDA_CITEseq_kallisto_index'
-  tr2g.file.adt : '/mnt/beegfs/userdata/m_aglave/ADT_FX/kallisto_index/P30_FXDA_CITEseq_tr2gs.txt'
-  #fastqscreen_index : ''
-
-#Adding_ADT:
-#  # input.rda.ge:
-#  # input.dir.adt:
-#  # author.name:
-#  # author.mail:
-#  gene.names: "CD3G,CD4,CTLA4,IL2RA,PDCD1,DPP4,MS4A1,CD24,SDC1,CR2,CD38,CD19"
-
-
-############################################ TCR/BCR ############################################
-
-Alignment_annotations_TCR_BCR:
-  ### Project
-  sample.name.tcr : ["0732M_TCR"]
-  input.dir.tcr : '/mnt/beegfs/userdata/m_aglave/fastq/'
-  sample.name.bcr : ["0732M_BCR"]
-  input.dir.bcr : '/mnt/beegfs/userdata/m_aglave/fastq/'
-  output.dir.tcr_bcr : '/mnt/beegfs/userdata/m_aglave/pipeline/'
-  ### Analysis parameters
-  crindex.tcr_bcr : '/mnt/beegfs/database/bioinfo/single-cell/TCR_REFERENCES/refdata-cellranger-vdj-GRCh38-alts-ensembl-3.1.0'
-  #fastqscreen_index : ''
-
-# Adding_TCR:
-  # input.rda :
-  # vdj.input.file.tcr:
-  # author.name:
-  # author.mail:
-
-# Adding_BCR:
-  # input.rda :
-  # vdj.input.file.bcr:
-  # author.name:
-  # author.mail:
-```
+* If there is not default value, the parameter is obligatory.
+* sctech is a common parameter for GE and ADT
+* dimension and resolution parameters depend on sample complexity and number of cells.
+* qqch sur l'index adt
+* qqch sur l'ordre des étapes et la determination des parametres automatiquemeent.
