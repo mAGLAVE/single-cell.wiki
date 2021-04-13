@@ -189,11 +189,11 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 
 * If there is not default value, the parameter is obligatory.
 * sctech is a common parameter for GE and ADT
-* "str.genes.file" parameter of "Droplets_QC_GE" step corresponds to a list of mecanic stress genes from the thesis of Léo Machado entitled « From skeletal muscle stem cells to tissue atlases: new tools to investigate and circumvent dissociation-induced stress », 2019.
+* `str.genes.file` parameter of `Droplets_QC_GE` step corresponds to a list of mecanic stress genes from the thesis of Léo Machado entitled « From skeletal muscle stem cells to tissue atlases: new tools to investigate and circumvent dissociation-induced stress », 2019.
 * The dimension and resolution parameters depend on sample complexity and number of cells.
 * The index for adt alignment must be specific of antibodies used. It can be made thanks to kb-python tool usable by conda.
-* The list of genes name in "gene.names" parameter, of Alignment_countTable_ADT step, must be in the same ordre than proteins name in the index, to keep the correspondance.
-* The "Droplets_QC_GE", "Filtering_GE", "Norm_DimRed_Eval_GE", "Clust_Markers_Annot_GE", "Adding_ADT", "Adding_TCR", "Adding_BCR" and "Cerebro" steps are proceded in this order. The input/output parameters are automatically detemined thanks to the step before. For exemple, if there is no "Adding_ADT" step, parameters of "Adding_TCR" step will be determined thanks to the "Clust_Markers_Annot_GE" step; if there are no "Adding_ADT", "Adding_TCR" and "Adding_BCR" steps, parameters of "Cerebro" step will be determined thanks to the "Clust_Markers_Annot_GE" step.
+* The list of genes name in `gene.names` parameter, of Alignment_countTable_ADT step, must be in the same ordre than proteins name in the index, to keep the correspondance.
+* The `Droplets_QC_GE`, `Filtering_GE`, `Norm_DimRed_Eval_GE`, `Clust_Markers_Annot_GE`, `Adding_ADT`, `Adding_TCR`, `Adding_BCR` and `Cerebro` steps are proceded in this order. The input/output parameters are automatically detemined thanks to the step before. For exemple, if there is no `Adding_ADT` step, parameters of `Adding_TCR` step will be determined thanks to the `Clust_Markers_Annot_GE` step; if there are no `Adding_ADT`, `Adding_TCR` and `Adding_BCR` steps, parameters of `Cerebro` step will be determined thanks to the `Clust_Markers_Annot_GE` step.
 
 ### Example of parameters file:
 
