@@ -143,7 +143,8 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | `kindex.adt` | absolute path to index file for aligment | "/mnt/beegfs/userdata/m_aglave/ADT/kallisto_index/project_CITEseq_kallisto_index" | No default value | NA |
 | `tr2g.file.adt` | absolute path to tr2g file for aligment | "/mnt/beegfs/userdata/m_aglave/ADT/kallisto_index/project_CITEseq_tr2gs.txt" | No default value | NA |
 
-* Adding_ADT
+* Adding_ADT:
+
 | Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | `input.rda.ge` | absolute path to the seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5.rda"] | determined from output.dir.ge of  Clust_Markers_Annot_GE | NA |
@@ -161,7 +162,6 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | `sample.name.tcr` | list of samples names of TCR | ["sample1_TCR", "sample2_TCR"] | No default value | NA |
 | `input.dir.tcr` | absolute path to TCR fastq files | "/mnt/beegfs/userdata/m_aglave/fastq/" | No default value | NA |
 | `sample.name.bcr` | list of samples names of BCR | ["sample1_BCR", "sample2_BCR"] | No default value | NA |
-
 | `input.dir.bcr` | absolute path to BCR fastq files | "/mnt/beegfs/userdata/m_aglave/fastq/" | No default value | NA |
 | `output.dir.tcr_bcr` | absolute path to output folder | "/mnt/beegfs/userdata/m_aglave/pipeline/" | No default value | NA |
 | `crindex.tcr_bcr` | CellRanger index for vdj analysis | "/mnt/beegfs/database/bioinfo/single-cell/TCR_REFERENCES/refdata-cellranger-vdj-GRCh38-alts-ensembl-3.1.0" | "/mnt/beegfs/database/bioinfo/single-cell/TCR_REFERENCES/refdata-cellranger-vdj-GRCh38-alts-ensembl-3.1.0" | NA |
