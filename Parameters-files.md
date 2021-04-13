@@ -79,18 +79,18 @@ This file is organized in 2 parts:
 | Name  | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | sample.name.ge  | list of samples names  | ["sample1", "sample2"] | determined from sample.name.ge of Filtering_GE if it exists | NA |
-| input.rda.ge  | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample1_FILTERED_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample2_FILTERED_NON-NORMALIZED.rda"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
-| output.dir.ge  | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
+| input.rda.ge  | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample1_FILTERED_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample2_FILTERED_NON-NORMALIZED.rda"] | determined from output.dir.ge of Filtering_GE if it exists | NA |
+| output.dir.ge  | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/"] | determined from output.dir.ge of Filtering_GE if it exists | NA |
 | author.name  | name of the analysis author | "marine_aglave" | No default value | NA |
 | author.mail  | mail of the analysis author  | "monmail@gustaveroussy.fr" | No default value | NA |
-| eval.markers  | list of genes to evaluate normalization and dimension reduction | Example | No default value | Possible values |
+| eval.markers  | list of genes to evaluate normalization and dimension reduction | Example | No default value | NA |
 | features.n  | number of High Variable Genes to consider | 3000 | 2000 | NA |
 | norm.method  | Name of normalization method | Example | "SCTransform" | "LogNormalize","SCTransform" |
 | dimred.method  | Name of dimension reduction method | Example | "pca" | "scbfa","bpca","pca","ica","mds" |
 | vtr  | List of biases to regress | "nFeature_RNA,percent_mt" | No default value | percent_mt, percent_rb, nFeature_RNA, percent_st, Cyclone.Phase, and all other column name in metadata |
-| vtr.scale  | Bool to center biaises to regress (for scbfa and bpca only) | FALSE | FALSE | TRUE/FALSE |
-| dims.max  | Number max of dimensions to compute | Example | 50 | NA |
-| dims.min  | Number min of dimensions to compute | Example | 3 | NA |
+| vtr.scale  | Bool to center biaises to regress (for scbfa and bpca only) | FALSE | FALSE | TRUE,FALSE |
+| dims.max  | Number max of dimensions to compute | 100 | 50 | NA |
+| dims.min  | Number min of dimensions to compute | 10 | 3 | NA |
 | dims.steps  | Steps for dimensions to compute for evaluation | 3 | 2 | NA |
 | res.max  | Number max of resolution to compute for evaluation | 3 | 1.2 | NA |
 | res.min  | Number min of resolution to compute for evaluation | 0.1 | 0.1 | NA |
