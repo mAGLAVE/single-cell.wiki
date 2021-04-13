@@ -137,6 +137,7 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | `sample.name.adt` | list of samples names of cell surface proteins | ["sample1_ADT", "sample2_ADT"] | No default value | NA |
 | `input.dir.adt` | absolute path to cell surface proteins fastq files | "/mnt/beegfs/userdata/m_aglave/fastq/" | No default value | NA |
+
 | `output.dir.adt` | absolute path to output folder | "/mnt/beegfs/userdata/m_aglave/pipeline/output/" | No default value | NA |
 | `sctech` | technology of 10X used to generate fastq files | "10xv2" | "10xv3" | "10xv2","10xv3" |
 | `kindex.adt` | absolute path to index file for aligment | "/mnt/beegfs/userdata/m_aglave/ADT/kallisto_index/project_CITEseq_kallisto_index" | No default value | NA |
