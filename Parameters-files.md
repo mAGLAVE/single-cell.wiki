@@ -85,10 +85,10 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | `output.dir.ge` | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/"] | determined from output.dir.ge of Filtering_GE if it exists | NA |
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
-| `eval.markers` | list of genes to evaluate normalization and dimension reduction | Example | No default value | NA |
+| `eval.markers` | list of genes to evaluate normalization and dimension reduction | "GAPDH,CD4,CD8A,CD24,CTLA4" | No default value | NA |
 | `features.n` | number of High Variable Genes to consider | 3000 | 2000 | NA |
-| `norm.method` | name of normalization method | Example | "SCTransform" | "LogNormalize","SCTransform" |
-| `dimred.method` | name of dimension reduction method | Example | "pca" | "scbfa","bpca","pca","ica","mds" |
+| `norm.method` | name of normalization method | "LogNormalize" | "SCTransform" | "LogNormalize","SCTransform" |
+| `dimred.method` | name of dimension reduction method | "scbfa" | "pca" | "scbfa","bpca","pca","ica","mds" |
 | `vtr` | list of biases to regress | "nFeature_RNA,percent_mt" | No default value | percent_mt, percent_rb, nFeature_RNA, percent_st, Cyclone.Phase, and all other column name in metadata |
 | `vtr.scale` | bool to center biaises to regress (for scbfa and bpca only) | FALSE | FALSE | TRUE,FALSE |
 | `dims.max` | number max of dimensions to compute | 100 | 50 | NA |
