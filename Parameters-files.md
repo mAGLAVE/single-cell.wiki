@@ -160,6 +160,7 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | `sample.name.tcr` | list of samples names of TCR | ["sample1_TCR", "sample2_TCR"] | No default value | NA |
 | `input.dir.tcr` | absolute path to TCR fastq files | "/mnt/beegfs/userdata/m_aglave/fastq/" | No default value | NA |
 | `sample.name.bcr` | list of samples names of BCR | ["sample1_BCR", "sample2_BCR"] | No default value | NA |
+
 | `input.dir.bcr` | absolute path to BCR fastq files | "/mnt/beegfs/userdata/m_aglave/fastq/" | No default value | NA |
 | `output.dir.tcr_bcr` | absolute path to output folder | "/mnt/beegfs/userdata/m_aglave/pipeline/" | No default value | NA |
 | `crindex.tcr_bcr` | CellRanger index for vdj analysis | "/mnt/beegfs/database/bioinfo/single-cell/TCR_REFERENCES/refdata-cellranger-vdj-GRCh38-alts-ensembl-3.1.0" | "/mnt/beegfs/database/bioinfo/single-cell/TCR_REFERENCES/refdata-cellranger-vdj-GRCh38-alts-ensembl-3.1.0" | NA |
@@ -170,7 +171,7 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | `input.rda` | absolute path to the seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5_ADT.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5_ADT.rda"] | determined from output.dir.ge of Adding_ADT or Clust_Markers_Annot_GE | NA |
-| `vdj.input.file.tcr` | File filtered_contig_annotations.csv from CellRanger aligment pipeline | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_TCR/sample1_TCR_CellRanger/outs/filtered_contig_annotations.csv","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_TCR/sample2_TCR_CellRanger/outs/filtered_contig_annotations.csv"] | determined from output.dir.ge of Alignment_annotations_TCR_BCR | NA |
+| `vdj.input.file.tcr` | file filtered_contig_annotations.csv from CellRanger aligment pipeline | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_TCR/sample1_TCR_CellRanger/outs/filtered_contig_annotations.csv","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_TCR/sample2_TCR_CellRanger/outs/filtered_contig_annotations.csv"] | determined from output.dir.ge of Alignment_annotations_TCR_BCR | NA |
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
 
@@ -179,7 +180,7 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | `input.rda` | absolute path to the seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5_ADT_TCR.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5_ADT_TCR.rda"] | determined from output.dir.ge of Adding_TCR or Adding_ADT or Clust_Markers_Annot_GE | NA |
-| `vdj.input.file.bcr` | File filtered_contig_annotations.csv from CellRanger aligment pipeline | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_BCR/sample1_BCR_CellRanger/outs/filtered_contig_annotations.csv","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_BCR/sample2_BCR_CellRanger/outs/filtered_contig_annotations.csv"] | determined from output.dir.ge of Alignment_annotations_TCR_BCR | NA |
+| `vdj.input.file.bcr` | file filtered_contig_annotations.csv from CellRanger aligment pipeline | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_BCR/sample1_BCR_CellRanger/outs/filtered_contig_annotations.csv","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_BCR/sample2_BCR_CellRanger/outs/filtered_contig_annotations.csv"] | determined from output.dir.ge of Alignment_annotations_TCR_BCR | NA |
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
 
