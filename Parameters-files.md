@@ -121,7 +121,7 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
 | `version` | version of cerebro to use | "v1.2" | "v1.3" | "v1.2","v1.3" |
-| `groups` | column name (in meta.data) to define clusters/comparisons for Cerebro object (usefull for TCR/BCR part). | "conditions" | The last RNA clustering and samples information are already included | all column name in metadata |
+| `groups` | column name (in meta.data) to define clusters/comparisons for Cerebro object (usefull for TCR/BCR part). | "conditions" | the last RNA clustering and samples information are already included | all column name in metadata |
 | `remove.other.reductions` | remove all other reductions present in seurat object (keep only final umap) | FALSE | FALSE | TRUE,FALSE |
 | `remove.other.idents` | remove all other clustering present in seurat object (keep only the last clustering) | TRUE | FALSE | TRUE,FALSE |
 | `remove.mt.genes` | remove mitochondrial genes (to see better the other genes) | FALSE | FALSE | TRUE,FALSE |
