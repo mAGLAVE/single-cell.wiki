@@ -34,9 +34,9 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 
 | Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| `sample.name.ge` | list of samples names of genes expression | ["sample1_GE", "sample2_GE"] | determined from sample.name.ge of Alignment_countTable_GE if it exists | NA |
-| `input.dir.ge` | absolute path to the aligment results folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/KALLISTOBUS/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/KALLISTOBUS/"] | determined from output.dir.ge of Alignment_countTable_GE if it exists | NA |
-| `output.dir.ge` | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/"] | determined from output.dir.ge of Alignment_countTable_GE if it exists | NA |
+| `sample.name.ge` | list of samples names of genes expression | ["sample1_GE", "sample2_GE"] | determined from `sample.name.ge` of `Alignment_countTable_GE` if it exists | NA |
+| `input.dir.ge` | absolute path to the aligment results folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/KALLISTOBUS/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/KALLISTOBUS/"] | determined from `output.dir.ge` of `Alignment_countTable_GE` if it exists | NA |
+| `output.dir.ge` | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/"] | determined from `output.dir.ge` of `Alignment_countTable_GE` if it exists | NA |
 | `species` | species of genes expression | "homo_sapiens" | "homo_sapiens" | "homo_sapiens","mus_musculus" |
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
@@ -51,18 +51,18 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | `min.features` | threshold min for number of genes (below this threshold the cells are eliminated) | 150 | 200 | NA |
 | `min.counts` | threshold min for number of UMI (below this threshold the cells are eliminated) | 1500 | 1000 | NA |
 | `min.cells` | include genes expressed in at least this many cells (minimum cells covering) | 10 | 5 | NA |
-| `mt.genes.file` | RDS file with list of mitochondrial genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_mito_symbols_20191001.rds" | determined from "species" parameter of Droplets_QC_GE | NA |
-| `crb.genes.file` | RDS file with list of ribosomal genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cribo_symbols_20191015.rds" | determined from "species" parameter of Droplets_QC_GE | NA |
-| `str.genes.file` | RDS file with list of mecanic stress genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_stress_symbols_20200224.rds" | determined from "species" parameter of Droplets_QC_GE | NA |
-| `translation.file` | file of translation between ENSG into Gene Symbol | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENE_CONVERT/EnsemblToGeneSymbol_Homo_sapiens.GRCh38.txt" | determined from "species" parameter of Droplets_QC_GE | NA |
+| `mt.genes.file` | RDS file with list of mitochondrial genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_mito_symbols_20191001.rds" | determined from `species` parameter of `Droplets_QC_GE` | NA |
+| `crb.genes.file` | RDS file with list of ribosomal genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cribo_symbols_20191015.rds" | determined from `species` parameter of `Droplets_QC_GE` | NA |
+| `str.genes.file` | RDS file with list of mecanic stress genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_stress_symbols_20200224.rds" | determined from `species` parameter of `Droplets_QC_GE` | NA |
+| `translation.file` | file of translation between ENSG into Gene Symbol | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENE_CONVERT/EnsemblToGeneSymbol_Homo_sapiens.GRCh38.txt" | determined from `species` parameter of `Droplets_QC_GE` | NA |
 
 * Filtering_GE:
 
 | Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| `sample.name.ge` | list of samples names | ["sample1_GE", "sample2_GE"] | determined from sample.name.ge of Droplets_QC_GE if it exists | NA |
-| `input.rda.ge` | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/QC_droplets/sample1_GE_QC_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/QC_droplets/sample2_GE_QC_NON-NORMALIZED.rda"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
-| `output.dir.ge` | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/"] | determined from output.dir.ge of Droplets_QC_GE if it exists | NA |
+| `sample.name.ge` | list of samples names | ["sample1_GE", "sample2_GE"] | determined from `sample.name.ge` of `Droplets_QC_GE` if it exists | NA |
+| `input.rda.ge` | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/QC_droplets/sample1_GE_QC_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/QC_droplets/sample2_GE_QC_NON-NORMALIZED.rda"] | determined from `output.dir.ge` of `Droplets_QC_GE` if it exists | NA |
+| `output.dir.ge` | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/"] | determined from `output.dir.ge` of `Droplets_QC_GE` if it exists | NA |
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
 | `pcmito.min` | threshold min for percentage of mitochondrial RNA (below this threshold the cells are eliminated) | 0 | 0 | NA |
@@ -73,16 +73,16 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | `min.counts` | threshold min for number of UMI (below this threshold the cells are eliminated) | 1500 | 1000 | NA |
 | `min.cells` | include genes expressed in at least this many cells (minimum cells covering) | 10 | 5 | NA |
 | `doublets.filter.method` | method used to filter doublets. To not filter set this parameter to "none" | "all" | "all" | "all","scDblFinder","scds","none" |
-| `cc.seurat.file` | RDS file with list of cell cycle genes for seurat | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cyclone_pairs_symbols_20191001.rds" | determined from species into seurat object | NA |
-| `cc.cyclone.file` | RDS file with list of cell cycle genes for cyclone | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cyclone_pairs_symbols_20191001.rds" | determined from species into seurat object | NA |
+| `cc.seurat.file` | RDS file with list of cell cycle genes for seurat | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cyclone_pairs_symbols_20191001.rds" | determined from `species` into seurat object | NA |
+| `cc.cyclone.file` | RDS file with list of cell cycle genes for cyclone | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cyclone_pairs_symbols_20191001.rds" | determined from `species` into seurat object | NA |
 
 * Norm_DimRed_Eval_GE:
 
 | Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| `sample.name.ge` | list of samples names | ["sample1_GE", "sample2_GE"] | determined from sample.name.ge of Filtering_GE if it exists | NA |
-| `input.rda.ge` | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample1_GE_FILTERED_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample2_GE_FILTERED_NON-NORMALIZED.rda"] | determined from output.dir.ge of Filtering_GE if it exists | NA |
-| `output.dir.ge` | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/"] | determined from output.dir.ge of Filtering_GE if it exists | NA |
+| `sample.name.ge` | list of samples names | ["sample1_GE", "sample2_GE"] | determined from `sample.name.ge` of `Filtering_GE` if it exists | NA |
+| `input.rda.ge` | absolute path to the file.rda containing the seurat R object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample1_GE_FILTERED_NON-NORMALIZED.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/sample2_GE_FILTERED_NON-NORMALIZED.rda"] | determined from `output.dir.ge` of `Filtering_GE` if it exists | NA |
+| `output.dir.ge` | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/"] | determined from `output.dir.ge` of `Filtering_GE` if it exists | NA |
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
 | `eval.markers` | list of genes to evaluate normalization and dimension reduction | "GAPDH,CD4,CD8A,CD24,CTLA4" | No default value | NA |
@@ -102,9 +102,9 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 
 | Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| `sample.name.ge` | list of samples names | ["sample1_GE", "sample2_GE"] | determined from sample.name.ge of Norm_DimRed_Eval_GE if it exists | NA |
-| `input.rda.ge` | absolute path to the normalized and reduced seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/sample1_GE_SCTransform_pca.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/sample2_GE_SCTransform_pca.rda"] | determined from output.dir.ge of Norm_DimRed_Eval_GE if it exists | NA |
-| `output.dir.ge` | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/"] | determined from output.dir.ge of Norm_DimRed_Eval_GE if it exists | NA |
+| `sample.name.ge` | list of samples names | ["sample1_GE", "sample2_GE"] | determined from `sample.name.ge` of `Norm_DimRed_Eval_GE` if it exists | NA |
+| `input.rda.ge` | absolute path to the normalized and reduced seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/sample1_GE_SCTransform_pca.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/sample2_GE_SCTransform_pca.rda"] | determined from `output.dir.ge` of `Norm_DimRed_Eval_GE` if it exists | NA |
+| `output.dir.ge` | absolute path to output folder | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/"] | determined from `output.dir.ge` of `Norm_DimRed_Eval_GE` if it exists | NA |
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
 | `markfile` | genes to plot on umap | see makfile section of Parameters files | No default value | NA |
@@ -117,7 +117,7 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 
 | Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| `input.rda` | absolute path to the seurat object (in .rda format) to convert in cerebro object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5.rda"] | determined from output.dir.ge of Adding_BCR or Adding_TCR or Adding_ADT or Clust_Markers_Annot_GE | NA |
+| `input.rda` | absolute path to the seurat object (in .rda format) to convert in cerebro object | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5.rda"] | determined from `output.dir.ge` of `Adding_BCR` or `Adding_TCR` or `Adding_ADT` or `Clust_Markers_Annot_GE` | NA |
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
 | `version` | version of cerebro to use | "v1.2" | "v1.3" | "v1.2","v1.3" |
@@ -146,8 +146,8 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 
 | Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| `input.rda.ge` | absolute path to the seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5.rda"] | determined from output.dir.ge of  Clust_Markers_Annot_GE | NA |
-| `input.dir.adt` | absolute path to the aligment results folder of cell surface proteins | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_ADT/KALLISTOBUS/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_ADT/KALLISTOBUS/"] | determined from output.dir.adt of Alignment_countTable_ADT | NA |
+| `input.rda.ge` | absolute path to the seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5.rda"] | determined from `output.dir.ge` of  `Clust_Markers_Annot_GE` | NA |
+| `input.dir.adt` | absolute path to the aligment results folder of cell surface proteins | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_ADT/KALLISTOBUS/","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_ADT/KALLISTOBUS/"] | determined from `output.dir.adt` of `Alignment_countTable_ADT` | NA |
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
 | `gene.names` | list of gene names wich correspond to the ADT proteins | "CD3G,CD4,CTLA4" | No default value | NA |
@@ -170,8 +170,8 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 
 | Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| `input.rda` | absolute path to the seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5_ADT.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5_ADT.rda"] | determined from output.dir.ge of Adding_ADT or Clust_Markers_Annot_GE | NA |
-| `vdj.input.file.tcr` | file filtered_contig_annotations.csv from CellRanger aligment pipeline | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_TCR/sample1_TCR_CellRanger/outs/filtered_contig_annotations.csv","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_TCR/sample2_TCR_CellRanger/outs/filtered_contig_annotations.csv"] | determined from output.dir.ge of Alignment_annotations_TCR_BCR | NA |
+| `input.rda` | absolute path to the seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5_ADT.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5_ADT.rda"] | determined from `output.dir.ge` of `Adding_ADT` or `Clust_Markers_Annot_GE` | NA |
+| `vdj.input.file.tcr` | file filtered_contig_annotations.csv from CellRanger aligment pipeline | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_TCR/sample1_TCR_CellRanger/outs/filtered_contig_annotations.csv","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_TCR/sample2_TCR_CellRanger/outs/filtered_contig_annotations.csv"] | determined from `output.dir.ge` of Alignment_annotations_TCR_BCR | NA |
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
 
@@ -179,8 +179,8 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 
 | Name | Description | Example | Default value | Possible values |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| `input.rda` | absolute path to the seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5_ADT_TCR.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5_ADT_TCR.rda"] | determined from output.dir.ge of Adding_TCR or Adding_ADT or Clust_Markers_Annot_GE | NA |
-| `vdj.input.file.bcr` | file filtered_contig_annotations.csv from CellRanger aligment pipeline | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_BCR/sample1_BCR_CellRanger/outs/filtered_contig_annotations.csv","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_BCR/sample2_BCR_CellRanger/outs/filtered_contig_annotations.csv"] | determined from output.dir.ge of Alignment_annotations_TCR_BCR | NA |
+| `input.rda` | absolute path to the seurat object (in .rda format) | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample1_GE_SCTransform_pca_25_0.5_ADT_TCR.rda","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_GE/F200_C1000_M0-0.2_R0-1_G5/DOUBLETSFILTER_all/SCTransform/pca/dims25_res0.5/sample2_GE_SCTransform_pca_25_0.5_ADT_TCR.rda"] | determined from `output.dir.ge` of `Adding_TCR` or `Adding_ADT` or `Clust_Markers_Annot_GE` | NA |
+| `vdj.input.file.bcr` | file filtered_contig_annotations.csv from CellRanger aligment pipeline | ["/mnt/beegfs/userdata/m_aglave/pipeline/output/sample1_BCR/sample1_BCR_CellRanger/outs/filtered_contig_annotations.csv","/mnt/beegfs/userdata/m_aglave/pipeline/output/sample2_BCR/sample2_BCR_CellRanger/outs/filtered_contig_annotations.csv"] | determined from `output.dir.ge` of `Alignment_annotations_TCR_BCR` | NA |
 | `author.name` | name of the analysis author | "marine_aglave" | No default value | NA |
 | `author.mail` | mail of the analysis author | "monmail@gustaveroussy.fr" | No default value | NA |
 
