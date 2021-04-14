@@ -11,7 +11,7 @@ You need a working environment with:
 
 It is possible to create this environment with conda by:
 ```
-conda env create -f /mnt/beegfs/pipelines/scRNAseq_10X/envs/conda/scRNAseq_10X_user.yaml --prefix="<path/MyNameEnvir>"
+conda env create -f /mnt/beegfs/pipelines/single-cell/envs/conda/single-cell_user.yaml --prefix="<path/MyNameEnvir>"
 ```
 NB: singularity is not in this conda environment because of a namespace issue for slurm, but singularity is available by `module load`.
 
@@ -26,8 +26,8 @@ module load singularity
 ## Installation of pipeline
 To download this workflow you can use 2 methods:
 1. install git (see: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-2. `git clone https://github.com/mAGLAVE/scRNAseq_10X.git`
-3. go in scRNAseq_10X/resources/WHITELISTS/ and unzip the 3M-february-2018.txt.gz file.
+2. `git clone https://github.com/mAGLAVE/single-cell.git`
+3. go in single-cell/resources/WHITELISTS/ and unzip the 3M-february-2018.txt.gz file.
 4. built singularity environment (singularity can be installed thanks to the "Installation of working environment" next section):
 ```
         singularity build single_cell.simg single_cell.def
@@ -37,9 +37,9 @@ To download this workflow you can use 2 methods:
 
 Or:
 1. download this workflow
-![clone the pipeline](https://github.com/mAGLAVE/scRNAseq_10X/blob/master/images/clone_pipeline.png).
+![clone the pipeline](https://github.com/mAGLAVE/single-cell/blob/master/images/clone_pipeline.png).
 2. unzip the dowloaded file
-3. go in scRNAseq_10X/resources/WHITELISTS/ and unzip the 3M-february-2018.txt.gz file.
+3. go in single-cell/resources/WHITELISTS/ and unzip the 3M-february-2018.txt.gz file.
 4. built singularity environment (singularity can be installed thanks to the "Installation of working environment" next section):
 ```
         singularity build single_cell.simg single_cell.def
@@ -55,7 +55,7 @@ You need a working environment with:
 
 It is possible to create this environment with conda:
 1. install conda (see: https://conda.io/projects/conda/en/latest/user-guide/install/index.html)
-2. install the environment by: `conda env create -f /mnt/beegfs/pipelines/scRNAseq_10X/envs/conda/scRNAseq_10X_user_local.yaml -n <MyNameEnvir>`
+2. install the environment by: `conda env create -f /mnt/beegfs/pipelines/single-cell/envs/conda/single-cell_user_local.yaml -n <MyNameEnvir>`
 
 To activate complete environnement:
 ```
