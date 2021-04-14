@@ -51,10 +51,10 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | `min.features` | threshold min for number of genes (below this threshold the cells are eliminated) | 150 | 200 | NA |
 | `min.counts` | threshold min for number of UMI (below this threshold the cells are eliminated) | 1500 | 1000 | NA |
 | `min.cells` | include genes expressed in at least this many cells (minimum cells covering) | 10 | 5 | NA |
-| `mt.genes.file` | RDS file with list of mitochondrial genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_mito_symbols_20191001.rds" | determined from `species` parameter of `Droplets_QC_GE` | NA |
-| `crb.genes.file` | RDS file with list of ribosomal genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cribo_symbols_20191015.rds" | determined from `species` parameter of `Droplets_QC_GE` | NA |
-| `str.genes.file` | RDS file with list of mecanic stress genes | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_stress_symbols_20200224.rds" | determined from `species` parameter of `Droplets_QC_GE` | NA |
-| `translation.file` | file of translation between ENSG into Gene Symbol | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENE_CONVERT/EnsemblToGeneSymbol_Homo_sapiens.GRCh38.txt" | determined from `species` parameter of `Droplets_QC_GE` | NA |
+| `mt.genes.file` | RDS file with list of mitochondrial genes | "/mnt/beegfs/pipelines/single-cell/resources/GENELISTS/homo_sapiens_mito_symbols_20191001.rds" | determined from `species` parameter of `Droplets_QC_GE` | NA |
+| `crb.genes.file` | RDS file with list of ribosomal genes | "/mnt/beegfs/pipelines/single-cell/resources/GENELISTS/homo_sapiens_cribo_symbols_20191015.rds" | determined from `species` parameter of `Droplets_QC_GE` | NA |
+| `str.genes.file` | RDS file with list of mecanic stress genes | "/mnt/beegfs/pipelines/single-cell/resources/GENELISTS/homo_sapiens_stress_symbols_20200224.rds" | determined from `species` parameter of `Droplets_QC_GE` | NA |
+| `translation.file` | file of translation between ENSG into Gene Symbol | "/mnt/beegfs/pipelines/single-cell/resources/GENE_CONVERT/EnsemblToGeneSymbol_Homo_sapiens.GRCh38.txt" | determined from `species` parameter of `Droplets_QC_GE` | NA |
 
 * Filtering_GE:
 
@@ -73,8 +73,8 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | `min.counts` | threshold min for number of UMI (below this threshold the cells are eliminated) | 1500 | 1000 | NA |
 | `min.cells` | include genes expressed in at least this many cells (minimum cells covering) | 10 | 5 | NA |
 | `doublets.filter.method` | method used to filter doublets. To not filter set this parameter to "none" | "all" | "all" | "all","scDblFinder","scds","none" |
-| `cc.seurat.file` | RDS file with list of cell cycle genes for seurat | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cyclone_pairs_symbols_20191001.rds" | determined from `species` into seurat object | NA |
-| `cc.cyclone.file` | RDS file with list of cell cycle genes for cyclone | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/GENELISTS/homo_sapiens_cyclone_pairs_symbols_20191001.rds" | determined from `species` into seurat object | NA |
+| `cc.seurat.file` | RDS file with list of cell cycle genes for seurat | "/mnt/beegfs/pipelines/single-cell/resources/GENELISTS/homo_sapiens_cyclone_pairs_symbols_20191001.rds" | determined from `species` into seurat object | NA |
+| `cc.cyclone.file` | RDS file with list of cell cycle genes for cyclone | "/mnt/beegfs/pipelines/single-cell/resources/GENELISTS/homo_sapiens_cyclone_pairs_symbols_20191001.rds" | determined from `species` into seurat object | NA |
 
 * Norm_DimRed_Eval_GE:
 
@@ -129,7 +129,7 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 | `remove.str.genes` | remove stress genes (to see better the other genes) | FALSE | FALSE | TRUE,FALSE |
 | `only.pos.DE` | keep only positive DE genes from customized differential expression analysis (for genes markers identification is always only positive) | FALSE | FALSE | TRUE,FALSE |
 | `remove.custom.DE` | remove results from customized differential expression analysis | FALSE | FALSE | TRUE,FALSE |
-| `gmt.file` | GMT file for cerebro | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/DATABASE/MSIGDB/7.1/msigdb_v7.1_GMTs/msigdb.v7.1.symbols.gmt" | "/mnt/beegfs/pipelines/scRNAseq_10X/resources/DATABASE/MSIGDB/7.1/msigdb_v7.1_GMTs/msigdb.v7.1.symbols.gmt" | NA |
+| `gmt.file` | GMT file for cerebro | "/mnt/beegfs/pipelines/single-cell/resources/DATABASE/MSIGDB/7.1/msigdb_v7.1_GMTs/msigdb.v7.1.symbols.gmt" | "/mnt/beegfs/pipelines/single-cell/resources/DATABASE/MSIGDB/7.1/msigdb_v7.1_GMTs/msigdb.v7.1.symbols.gmt" | NA |
 
 * Alignment_countTable_ADT:
 
@@ -197,5 +197,5 @@ Note: to have more details on steps, see Pipeline details page of the wiki.
 
 ### Example of parameters file:
 
-* Example of minimal parameter file: see /mnt/beegfs/pipelines/scRNAseq_10X/examples/Param_min.yaml
-* Empty maximal parameter file:  see /mnt/beegfs/pipelines/scRNAseq_10X/examples/Param_max.yaml
+* Example of minimal parameter file: see /mnt/beegfs/pipelines/single-cell/examples/Param_min.yaml
+* Empty maximal parameter file:  see /mnt/beegfs/pipelines/single-cell/examples/Param_max.yaml
